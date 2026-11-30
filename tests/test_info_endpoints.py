@@ -24,7 +24,7 @@ def test_info_repository_endpoint(client, lang_type, info_blueprint):
     assert repository_info["links"] == {
         "api": "https://127.0.0.1:5000/api",
         "models": "https://127.0.0.1:5000/.well-known/repository/models",
-        "requests": "https://127.0.0.1:5000/api/requests/",
+        "requests": "https://127.0.0.1:5000/api/requests",
         "self": "https://127.0.0.1:5000/.well-known/repository/",
     }
 
