@@ -97,11 +97,20 @@ class RecordItem(BaseRecordItem):
                     yield from _iter_errors_dict(non_str_msg, field_path)
 
     def postprocess_errors(self, errors: list[dict]) -> list[dict]:
-        """Postprocess errors."""
+        """Postprocess errors.
+
+        Keys other than ``field`` and ``messages`` (e.g. ``severity`` and ``description``
+        of invenio-checks' errors) are kept on every error converted from the original one:
+        without its severity, the deposit form treats a warning as an error.
+        """
         converted_errors = []
         for error in errors:
             if error.get("messages"):
-                converted_errors.extend(self.postprocess_error_messages(error["field"], error["messages"]))
+                extra = {k: v for k, v in error.items() if k not in ("field", "messages")}
+                converted_errors.extend(
+                    {**extra, **converted}
+                    for converted in self.postprocess_error_messages(error["field"], error["messages"])
+                )
             else:
                 converted_errors.append(error)
         return converted_errors

@@ -140,6 +140,25 @@ def test_record_item_errors_postprocessing():
     assert {"field": "description", "messages": "Invalid value"} in errors
 
 
+def test_record_item_errors_keep_severity_and_description():
+    """Invenio-checks' errors keep their severity and description, also when split into nested fields."""
+    item = RecordItem(
+        service=Mock(),
+        identity=Identity(1),
+        record=Mock(),
+        schema=Mock(),
+        errors=[
+            {"field": "files", "messages": ["Not checked yet."], "severity": "warning", "description": "Checks"},
+            {"field": "metadata", "messages": [{"title": ["Required."]}], "severity": "error", "description": "D"},
+        ],
+    )
+
+    assert item.errors == [
+        {"field": "files", "messages": ["Not checked yet."], "severity": "warning", "description": "Checks"},
+        {"field": "metadata.title", "messages": ["Required."], "severity": "error", "description": "D"},
+    ]
+
+
 def test_record_item_to_dict_with_errors():
     """Test RecordItem to_dict method with errors."""
     mock_schema = Mock()
