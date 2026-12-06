@@ -256,7 +256,7 @@ class OARepoRuntime:
             index_field: IndexField | None = getattr(model.record_cls, "index", None)
             if index_field is not None:
                 indices.add(index_field.search_alias)
-        return indices  # ty: ignore[invalid-return-type]
+        return indices  # ty: ignore[invalid-explicit-return]
 
     @cached_property
     def draft_indices(self) -> set[str]:
