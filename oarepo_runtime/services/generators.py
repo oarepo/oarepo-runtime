@@ -59,7 +59,7 @@ class Generator(InvenioGenerator):
 
     @override
     def query_filter(self, **kwargs: Any) -> dsl.query.Query:
-        return super().query_filter(**kwargs)  # ty: ignore[invalid-return-type] # mypy bug
+        return super().query_filter(**kwargs)  # ty: ignore[invalid-explicit-return] # mypy bug
 
 
 class ConditionalGenerator(InvenioConditionalGenerator, ABC):
