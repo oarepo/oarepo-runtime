@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import importlib
+import importlib.metadata
 import logging
 import os
 import re
@@ -427,9 +428,7 @@ def create_wellknown_blueprint(app: Flask) -> Blueprint:
 
 def get_package_version(package_name: str) -> str | None:
     """Get package version."""
-    from pkg_resources import get_distribution
-
-    return re.sub(r"\+.*", "", get_distribution(package_name).version)
+    return re.sub(r"\+.*", "", importlib.metadata.version(package_name))
 
 
 def replace_path_in_url(url: str, path: str) -> str:
