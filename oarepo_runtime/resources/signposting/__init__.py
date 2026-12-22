@@ -368,12 +368,20 @@ def landing_page_signpost_links_list(datacite_dict: dict, record_dict: dict, sho
             )
         )
 
-    # cite-as = DOI
-    if datacite_dict.get("doi"):
+    # cite-as = DOI, DataCite 4.3 export has it only in identifiers
+    doi = datacite_dict.get("doi") or next(
+        (
+            i.get("identifier")
+            for i in datacite_dict.get("identifiers") or []
+            if i.get("identifierType") in ("DOI", "doi")
+        ),
+        None,
+    )
+    if doi:
         signposting_links.append(
             Signpost(
                 rel=LinkRel.cite_as,
-                target=urljoin("https://doi.org/", datacite_dict.get("doi")),
+                target=f"https://doi.org/{quote(doi.removeprefix('https://doi.org/'))}",
             )
         )
 
