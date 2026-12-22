@@ -34,13 +34,11 @@ ILLEGAL_ELASTICSEARCH_CHARACTERS = {
     "^",
     '"',
     "~",
-    "*",
-    "?",
     ":",
 }
 
 ILLEGAL_START_ELASTICSEARCH_CHARACTERS = {"-"}
-ILLEGAL_ELASTICSEARCH_CHARACTERS_REGEX = r'[\\\/\+\!\(\)\{\}\[\]\^"~\*\?:]|&&|\|\|'
+ILLEGAL_ELASTICSEARCH_CHARACTERS_REGEX = r'[\\\/\+\!\(\)\{\}\[\]\^"~:]|&&|\|\|'
 ILLEGAL_START_ELASTICSEARCH_CHARACTERS_REGEX = r"^\-"
 
 SEARCH_FIELD_EDGE_CASES_REGEX = r"https?://|doi:|handle:|oai:https://"
