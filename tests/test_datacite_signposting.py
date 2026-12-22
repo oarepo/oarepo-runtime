@@ -420,6 +420,22 @@ def test_landing_page_signposting(
         "<Signpost rel=type target=https://schema.org/AboutPage>]"
     )
 
+    # DataCite 4.3 export has no top-level doi, the DOI is one of the identifiers
+    del datacite_dict["doi"]
+    url = {"identifier": "https://example.org/records/1", "identifierType": "URL"}
+    for identifiers, cite_as in (
+        ([url, {"identifier": "10.1234/a<1>b", "identifierType": "DOI"}], ["https://doi.org/10.1234/a%3C1%3Eb"]),
+        ([{"identifier": "https://doi.org/10.1234/x", "identifierType": "doi"}], ["https://doi.org/10.1234/x"]),
+        # the value must not replace the https://doi.org/ prefix
+        ([{"identifier": "//example.org/x", "identifierType": "DOI"}], ["https://doi.org///example.org/x"]),
+        # invalid data must not break the other links
+        ([{"identifierType": "DOI"}], []),
+        (None, []),
+    ):
+        datacite_dict["identifiers"] = identifiers
+        links = landing_page_signpost_links_list(datacite_dict=datacite_dict, record_dict=record_dict, short=True)
+        assert [link.target for link in links if link.rel == LinkRel.cite_as] == cite_as
+
 
 def test_create_signposting_header(
     app_with_mock_ui_bp,
