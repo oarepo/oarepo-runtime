@@ -142,6 +142,11 @@ def test_visit():
     assert visit(query) == "lalala tralala"
 
 
+@pytest.mark.parametrize("query", ["*", "scien*", "ope?", "metadata.title:clim*"])
+def test_wildcards_are_not_quoted(query):
+    assert visit(query) == query
+
+
 def test_url_edge_cases():
     urls = [
         "https://doi.org/10.5281/zenodo.18184329",
