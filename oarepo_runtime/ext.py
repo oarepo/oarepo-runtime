@@ -43,7 +43,6 @@ if TYPE_CHECKING:  # pragma: no cover
     from invenio_accounts.models import User
     from invenio_drafts_resources.records.api import Draft
     from invenio_records_resources.records.api import Record
-    from invenio_records_resources.records.systemfields import IndexField
     from invenio_records_resources.services.base.service import Service
     from invenio_records_resources.services.files.service import FileService
     from invenio_records_resources.services.records import RecordService
@@ -174,7 +173,7 @@ class OARepoRuntime:
         This method requires that there are no duplicities in the PID values
         across models.
         """
-        return cast("str", self._filter_model_pid(pid_value=pid_value).pid_type)
+        return self._filter_model_pid(pid_value=pid_value).pid_type
 
     def find_pid_from_uuid(self, uuid: UUID) -> PersistentIdentifier:
         """Given an object UUID, get its associated PID."""
@@ -210,8 +209,7 @@ class OARepoRuntime:
     @property
     def services(self) -> dict[str, Service]:
         """Return the services registered in the extension."""
-        _services = current_service_registry._services  # noqa: SLF001
-        return cast("dict[str, Service]", _services)
+        return current_service_registry._services  # noqa: SLF001
 
     def get_record_service_for_record(self, record: Any) -> RecordService:
         """Retrieve the associated service for a given record."""
@@ -253,10 +251,10 @@ class OARepoRuntime:
         """Return the set of published indices for RDM-compatible records only."""
         indices = set()
         for model in self.rdm_models:
-            index_field: IndexField | None = getattr(model.record_cls, "index", None)
+            index_field = getattr(model.record_cls, "index", None)
             if index_field is not None:
                 indices.add(index_field.search_alias)
-        return indices  # ty: ignore[invalid-explicit-return]
+        return indices
 
     @cached_property
     def draft_indices(self) -> set[str]:

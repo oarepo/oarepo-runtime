@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Self, cast
+from typing import TYPE_CHECKING, Any, Self
 
 from invenio_pidstore.models import PersistentIdentifier, PIDStatus
 
@@ -42,7 +42,7 @@ class UniversalPIDMixin(RecordIdProviderV2):
 
         PersistentIdentifier.create(
             cls.unpid_pid_type,
-            cast("str", pid.pid.pid_value),
+            pid.pid.pid_value,
             pid_provider=None,
             object_type=object_type,
             object_uuid=object_uuid,

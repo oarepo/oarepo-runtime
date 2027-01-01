@@ -7,10 +7,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from invenio_records_resources.services.records import (
-    RecordService,
-    RecordServiceConfig,
-)
+from invenio_records_resources.services.records import RecordService
 
 from oarepo_runtime import current_runtime
 from oarepo_runtime.records.systemfields.custom_fields import (
@@ -28,7 +25,7 @@ def update_all_records_mappings_relation_fields() -> None:
         if not isinstance(service, RecordService):
             continue
 
-        config: RecordServiceConfig = service.config
+        config = service.config
 
         record_class = getattr(config, "record_cls", None)
         if record_class:

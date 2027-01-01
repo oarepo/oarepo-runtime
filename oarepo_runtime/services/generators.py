@@ -25,7 +25,7 @@ from invenio_records_permissions.generators import Generator as InvenioGenerator
 from invenio_search.engine import dsl
 
 if TYPE_CHECKING:
-    from collections.abc import Collection, Sequence
+    from collections.abc import Collection, Iterable, Sequence
 
     from flask_principal import Need
     from invenio_rdm_records.records.api import RDMRecord
@@ -77,7 +77,7 @@ class ConditionalGenerator(InvenioConditionalGenerator, ABC):
         """Condition to choose generators set."""
         raise NotImplementedError  # pragma: no cover
 
-    def _generators(self, record: Record | None = None, **kwargs: Any) -> Sequence[InvenioGenerator]:
+    def _generators(self, record: Record | None = None, **kwargs: Any) -> Iterable[InvenioGenerator]:
         """Get the "then" or "else" generators."""
         return super()._generators(record=record, **kwargs)  # type: ignore[no-any-return]  # mypy bug ?
 
@@ -205,7 +205,7 @@ class ActionQueryFilterMixin:
 
     access_action: Any
 
-    def query_filter(self, **kwargs: Any) -> dsl.query.Query | list[dsl.query.Query] | None:
+    def query_filter(self, **kwargs: Any) -> dsl.query.Query:
         """Return search filter that allows all in case user (or one of the roles the user belongs to) has access."""
         identity = kwargs["identity"]
         user_ids = [need.value for need in identity.provides if need.method == "id"]

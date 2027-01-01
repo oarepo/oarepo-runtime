@@ -86,6 +86,8 @@ model_view_args = request_parser(from_conf("model_view_args"), location="view_ar
 class InfoResource(BaseResource):
     """Info resource."""
 
+    config: InfoConfig
+
     def create_url_rules(self) -> list[dict[str, Any]]:
         """Create the URL rules for the info resource."""
         return [

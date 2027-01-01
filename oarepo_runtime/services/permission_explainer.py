@@ -19,7 +19,7 @@ if TYPE_CHECKING:
     from collections.abc import Collection
 
     from flask_principal import Identity, Need
-    from invenio_records_permissions import RecordPermissionPolicy
+    from invenio_records_permissions.policies.base import BasePermissionPolicy
 
 type ExplainerResult = list[str | ExplainerResult]
 
@@ -29,7 +29,7 @@ class PermissionExplainer:
 
     TYPES: ClassVar[tuple[type[Generator]]]
 
-    def __init__(self, permission_policy: RecordPermissionPolicy, generator: Generator):
+    def __init__(self, permission_policy: BasePermissionPolicy, generator: Generator):
         """Initialize the explainer with the permission policy and generator."""
         self.permission_policy = permission_policy
         self.generator = generator
@@ -131,7 +131,7 @@ class SameAsExplainer(PermissionExplainer):
         return ret
 
 
-def explain(identity: Identity, policy: RecordPermissionPolicy, generator: Generator) -> ExplainerResult:
+def explain(identity: Identity, policy: BasePermissionPolicy, generator: Generator) -> ExplainerResult:
     """Explain the permission generators."""
     for explainer in current_runtime.explainers:
         if not isinstance(generator, explainer.TYPES):

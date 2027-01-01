@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
     from flask_principal import Identity
     from invenio_records_resources.services.records.config import SearchOptions
-    from invenio_records_resources.services.records.facets.facets import TermsFacet
+    from invenio_records_resources.services.records.facets.facets import Facet
     from invenio_search.api import RecordsSearchV2
 
 
@@ -36,7 +36,7 @@ class GroupedFacetsParam(FacetsParam):
         self._facets = {**config.facets}
 
     @property
-    def facets(self) -> dict[str, TermsFacet]:
+    def facets(self) -> dict[str, Facet]:
         """Return the facets dictionary."""
         return self._facets
 
@@ -64,7 +64,7 @@ class GroupedFacetsParam(FacetsParam):
         facets = getattr(self.config, "facets", {})
         return {group: {name: facets[name] for name in names} for group, names in groups.items()}
 
-    def identity_facets(self, identity: Identity) -> dict[str, TermsFacet]:
+    def identity_facets(self, identity: Identity) -> dict[str, Facet]:
         """Return the facets for the given identity."""
         if not self.facet_groups:
             return self.facets
@@ -76,9 +76,7 @@ class GroupedFacetsParam(FacetsParam):
 
         return self._filter_user_facets(identity)
 
-    def aggregate_with_user_facets(
-        self, search: RecordsSearchV2, user_facets: dict[str, TermsFacet]
-    ) -> RecordsSearchV2:
+    def aggregate_with_user_facets(self, search: RecordsSearchV2, user_facets: dict[str, Facet]) -> RecordsSearchV2:
         """Add aggregations representing the user facets."""
         for name, facet in user_facets.items():
             agg = facet.get_aggregation()
@@ -118,7 +116,7 @@ class GroupedFacetsParam(FacetsParam):
 
         return search
 
-    def _filter_user_facets(self, identity: Identity) -> dict[str, TermsFacet]:
+    def _filter_user_facets(self, identity: Identity) -> dict[str, Facet]:
         """Filter user facets based on the identity."""
         user_facets = {}
         if not self.facet_groups:

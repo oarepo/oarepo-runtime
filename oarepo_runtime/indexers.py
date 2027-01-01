@@ -98,7 +98,7 @@ def _process_bulk_queue(
     self: RecordIndexer,
     search_bulk_kwargs: dict[str, Any] | None = None,
     bulk_index_max_items: int | None = None,
-) -> int:
+) -> tuple[int, int]:
     return _orig_process_bulk_queue(
         self,
         search_bulk_kwargs=search_bulk_kwargs,
