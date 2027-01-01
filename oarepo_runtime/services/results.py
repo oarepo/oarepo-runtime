@@ -52,6 +52,8 @@ class ResultComponent:
 class RecordItem(BaseRecordItem):
     """Single record result."""
 
+    _errors: list[dict[str, Any]] | None
+
     components: tuple[type[ResultComponent], ...] | property = ()
     """A list of components that can modify the serialized record data."""
 
@@ -66,7 +68,7 @@ class RecordItem(BaseRecordItem):
                 identity=self._identity,
                 record=self._record,
                 projection=_data,
-                expand=self._expand,
+                expand=bool(self._expand),
             )
         return _data
 

@@ -405,7 +405,7 @@ class Model[
         """Get the API URL for the model."""
         if "_external" in kwargs:
             raise ValueError("_external should not be passed, invenio_url_for always creates external links")
-        return cast("str", invenio_url_for(f"{self.api_blueprint_name}.{view_name}", **kwargs))
+        return invenio_url_for(f"{self.api_blueprint_name}.{view_name}", **kwargs)
 
     def ui_url(self, view_name: str, **kwargs: Any) -> str | None:
         """Get the UI URL for the model."""
@@ -413,7 +413,7 @@ class Model[
             raise ValueError("_external should not be passed, invenio_url_for always creates external links")
         if self.ui_blueprint_name is None:
             return None
-        return cast("str", invenio_url_for(f"{self.ui_blueprint_name}.{view_name}", **kwargs))
+        return invenio_url_for(f"{self.ui_blueprint_name}.{view_name}", **kwargs)
 
     @cached_property
     def resource_config(self) -> RC:

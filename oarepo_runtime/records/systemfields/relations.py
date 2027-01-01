@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from functools import cached_property
 from itertools import zip_longest
-from typing import TYPE_CHECKING, Any, cast, override
+from typing import TYPE_CHECKING, Any, Protocol, cast, override
 
 from invenio_records.dictutils import dict_lookup, dict_set
 from invenio_records.systemfields import SystemField
@@ -29,6 +29,8 @@ if TYPE_CHECKING:
 
 class ArbitraryPathResult(RelationListResult):
     """Relation access result."""
+
+    field: ArbitraryPathRelation
 
     @override
     def __call__(self, force: bool = True):
@@ -433,12 +435,20 @@ class InternalRelationsLookup:
         return self.lookup_table[id_[0]][id_[1]]
 
 
+class HasInternalRelations(Protocol):
+    """Record with the `internal_relations` system field, required by InternalRelation."""
+
+    internal_relations: InternalRelationsLookup
+
+
 class InternalRelationResult(ArbitraryPathResult):
     """Result of an internal relation."""
 
+    field: InternalRelation
+
     def resolve(self, id_: str) -> Record | None:
         """Resolve the relation by looking up the id in the internal relations lookup table."""
-        internal_relations: InternalRelationsLookup = self.record.internal_relations
+        internal_relations = cast("HasInternalRelations", self.record).internal_relations
         pth = self.field.target_path
         if (pth, id_) in internal_relations:
             return internal_relations[(pth, id_)]

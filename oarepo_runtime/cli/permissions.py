@@ -21,7 +21,7 @@ from oarepo_runtime.typing import record_from_result
 if TYPE_CHECKING:
     from invenio_communities.communities.services.service import CommunityService
     from invenio_drafts_resources.services.records.service import RecordService
-    from invenio_records_permissions import RecordPermissionPolicy
+    from invenio_records_permissions.policies.base import BasePermissionPolicy
     from invenio_records_resources.records import Record
 
 # Maybe allow user passing file with data (for cases create permission depends on data)
@@ -95,7 +95,7 @@ def list_permissions(
 
 
 def print_permission_policy(
-    permission_policy_cls: type[RecordPermissionPolicy],
+    permission_policy_cls: type[BasePermissionPolicy],
     rec: Record | None,
     detailed: bool,
     restrict_to_action: str | None = None,
